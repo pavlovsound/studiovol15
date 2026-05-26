@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Vol.15 — Видеопродакшен и студия для подкастов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0a08;
+    --bg-2: #14100d;
+    --bg-3: #1c1714;
+    --red: #e83b3b;
+    --red-dark: #c92929;
+    --white: #ffffff;
+    --text: #e8e1d8;
+    --text-muted: #9a9088;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.16);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(13,10,8,0.7);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-weight: 800; font-size: 1.05rem; letter-spacing: 0.04em;
+  }
+  .logo .studio { color: var(--white); }
+  .logo .vol {
+    background: var(--red); color: var(--white);
+    padding: 0.2rem 0.5rem; border-radius: 4px;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.9rem; font-weight: 500; color: var(--text);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-cta {
+    padding: 0.7rem 1.6rem; background: var(--red); color: var(--white);
+    font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 600;
+    border: none; cursor: pointer; border-radius: 6px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8rem 2rem 4rem;
+  }
+  .hero-stage {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 90% at 50% 100%, rgba(232,59,59,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(60,30,25,0.6) 0%, transparent 70%),
+      linear-gradient(180deg, #0a0706 0%, #1a0f0c 50%, #0a0706 100%);
+  }
+  /* Curtains effect */
+  .curtain {
+    position: absolute; top: 0; bottom: 0; width: 28%;
+    background: linear-gradient(90deg,
+      rgba(80,15,15,0.85) 0%,
+      rgba(140,30,30,0.55) 30%,
+      rgba(60,12,12,0.7) 60%,
+      transparent 100%);
+    pointer-events: none;
+  }
+  .curtain.left { left: 0; }
+  .curtain.right { right: 0; transform: scaleX(-1); }
+  .curtain::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg,
+      rgba(0,0,0,0.25) 0px,
+      rgba(0,0,0,0.25) 1px,
+      transparent 1px,
+      transparent 40px);
+    opacity: 0.6;
+  }
+  /* Lamps */
+  .lamp {
+    position: absolute; top: 38%; width: 90px; height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,200,140,0.6) 0%, rgba(255,160,100,0.2) 40%, transparent 70%);
+    filter: blur(8px);
+    pointer-events: none;
+  }
+  .lamp.left { left: 8%; }
+  .lamp.right { right: 8%; }
+  .hero-floor {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
+    background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.6) 100%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 5;
+    text-align: center; max-width: 760px;
+  }
+  .hero-title {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 0.9rem;
+    font-weight: 800; font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+    letter-spacing: 0.02em; margin-bottom: 1.5rem;
+    line-height: 1;
+    text-align: center;
+  }
+  .hero-title .studio { color: var(--white); }
+  .hero-title .vol {
+    background: var(--red); color: var(--white);
+    padding: 0.25rem 0.9rem; border-radius: 8px;
+    box-shadow: 0 4px 30px rgba(232,59,59,0.4);
+  }
+  .hero-sub {
+    font-size: clamp(1.1rem, 1.6vw, 1.5rem); font-weight: 400;
+    color: var(--text); max-width: 600px; margin: 0 auto 2.5rem;
+    line-height: 1.45;
+  }
+  .hero-btn {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    padding: 1.1rem 2.4rem;
+    background: var(--red); color: var(--white);
+    font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 600;
+    border: none; cursor: pointer; border-radius: 8px;
+    transition: all 0.2s; box-shadow: 0 8px 40px rgba(232,59,59,0.35);
+  }
+  .hero-btn:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 12px 50px rgba(232,59,59,0.5); }
+  .hero-btn::after { content: '→'; font-size: 1.2rem; }
+  .hero-tags {
+    margin-top: 2rem; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    font-size: 0.95rem; color: var(--text-muted); font-weight: 400;
+  }
+  .hero-tags span { display: flex; align-items: center; gap: 0.5rem; }
+  .hero-tags span:not(:last-child)::after {
+    content: '·'; margin-left: 2rem; color: var(--red); font-weight: 700;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 7rem 4rem; position: relative; }
+  .container { max-width: 1280px; margin: 0 auto; }
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    font-size: 0.75rem; font-weight: 600; color: var(--red);
+    letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1.2rem;
+  }
+  .section-eyebrow::before {
+    content: ''; width: 28px; height: 2px; background: var(--red);
+  }
+  h2.section-title {
+    font-size: clamp(2rem, 3.6vw, 3.2rem); font-weight: 700;
+    line-height: 1.15; color: var(--white); margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+  h2.section-title em { font-style: normal; color: var(--red); }
+  .section-lead {
+    font-size: 1.05rem; color: var(--text-muted); max-width: 620px;
+    line-height: 1.7;
+  }
+
+  /* ─── BENEFITS ─── */
+  #benefits { background: var(--bg-2); }
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem; margin-top: 4rem;
+  }
+  .benefit-card {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 14px; padding: 2rem; transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .benefit-card:hover { border-color: var(--red); transform: translateY(-4px); }
+  .benefit-icon {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: rgba(232,59,59,0.12);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .benefit-icon svg { width: 22px; height: 22px; stroke: var(--red); fill: none; stroke-width: 2; }
+  .benefit-card h3 {
+    font-size: 1.15rem; font-weight: 700; color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+  .benefit-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--bg); position: relative; overflow: hidden; }
+  #about .container { position: relative; z-index: 3; }
+  #about .lamp-glow { height: 60%; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+  .about-image {
+    aspect-ratio: 4/5; border-radius: 16px; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 60%, rgba(232,59,59,0.18) 0%, transparent 60%),
+      linear-gradient(135deg, #2a1a15 0%, #0d0a08 100%);
+    position: relative; border: 1px solid var(--border);
+  }
+  .about-image::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: url('https://thb.tildacdn.com/tild3762-6234-4463-a431-316266623133/-/resize/640x/DSC07501.jpg');
+    background-size: cover; background-position: center;
+    opacity: 0.85;
+  }
+  .about-image::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(13,10,8,0.6) 100%);
+  }
+  .about-text h2 { margin-bottom: 1.5rem; }
+  .about-text p { font-size: 1.05rem; color: var(--text); margin-bottom: 1.2rem; line-height: 1.7; }
+  .about-text p strong { color: var(--white); }
+  .btn-outline {
+    margin-top: 1.5rem;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    background: transparent; color: var(--white);
+    border: 1px solid var(--border-strong); border-radius: 8px;
+    font-family: inherit; font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+  /* ─── MYTHS ─── */
+  #myths { background: var(--bg-2); }
+  .myths-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem; margin-top: 4rem;
+  }
+  .myth-card {
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 14px; padding: 2.2rem; position: relative;
+    transition: all 0.3s;
+  }
+  .myth-card:hover { border-color: var(--red); }
+  .myth-num {
+    position: absolute; top: 1.5rem; right: 1.8rem;
+    font-size: 3rem; font-weight: 800;
+    color: rgba(232,59,59,0.15); line-height: 1;
+  }
+  .myth-q {
+    font-size: 1.1rem; font-weight: 600; color: var(--white);
+    margin-bottom: 1rem; padding-right: 4rem; line-height: 1.4;
+  }
+  .myth-a { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.65; }
+  .myth-fix {
+    padding-top: 1rem; border-top: 1px solid var(--border);
+    font-size: 0.95rem; color: var(--white); font-weight: 500; line-height: 1.5;
+    display: flex; align-items: baseline; gap: 0.6rem;
+  }
+  .myth-fix::before {
+    content: '→';
+    color: var(--red);
+    font-weight: 900;
+    font-size: 1.9rem;
+    line-height: 1;
+    flex-shrink: 0;
+    transform: translateY(0.15rem);
+  }
+
+  /* ─── PROCESS ─── */
+  #process { background: var(--bg); position: relative; overflow: hidden; isolation: isolate; }
+  #process > .container { position: relative; z-index: 2; }
+  .beams-canvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    filter: blur(15px);
+    pointer-events: none;
+  }
+  .beams-veil {
+    position: absolute; inset: 0; z-index: 1;
+    background: rgba(13,10,8,0.55);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    pointer-events: none;
+    animation: beams-veil 10s ease-in-out infinite;
+  }
+  @keyframes beams-veil {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 0.85; }
+  }
+  .process-step {
+    background: rgba(20, 16, 13, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 2rem;
+    transition: all 0.3s; position: relative;
+  }
+  .process-step:hover {
+    background: rgba(28, 23, 20, 0.8);
+    border-color: var(--border-strong);
+  }
+  .step-num {
+    display: inline-block; padding: 0.3rem 0.7rem;
+    background: rgba(232,59,59,0.12); color: var(--red);
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    border-radius: 4px; margin-bottom: 1.2rem;
+  }
+  .process-step h3 {
+    font-size: 1.1rem; font-weight: 700; color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+  .process-step p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; }
+
+  .process-steps {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-top: 4rem;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--bg-2); }
+  .service-tabs {
+    display: flex; gap: 0.5rem; margin-top: 3rem; margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .service-tab {
+    padding: 0.8rem 1.5rem; background: var(--bg-3);
+    border: 1px solid var(--border); color: var(--text-muted);
+    font-family: inherit; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; border-radius: 8px; transition: all 0.2s;
+  }
+  .service-tab.active { background: var(--red); color: var(--white); border-color: var(--red); }
+  .service-tab:hover:not(.active) { color: var(--white); border-color: var(--border-strong); }
+  .service-content { display: none; }
+  .service-content.active { display: grid; }
+  .service-content {
+    grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    background: var(--bg-3); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2.5rem;
+  }
+  .service-img {
+    aspect-ratio: 4/3; border-radius: 12px; overflow: hidden;
+    background-size: cover; background-position: center;
+  }
+  .service-info h3 {
+    font-size: 1.6rem; font-weight: 700; color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .service-info p {
+    font-size: 0.98rem; color: var(--text); margin-bottom: 1.5rem; line-height: 1.7;
+  }
+  .service-features { list-style: none; margin-bottom: 1.5rem; }
+  .service-features li {
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 0.92rem; color: var(--text); padding: 0.4rem 0;
+  }
+  .service-features li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--red); flex-shrink: 0;
+  }
+
+  /* ─── PRICING ─── */
+  #pricing { background: var(--bg); }
+  .pricing-intro {
+    display: grid; grid-template-columns: 2fr 1fr; gap: 3rem;
+    align-items: end; margin-bottom: 4rem;
+  }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem;
+  }
+  .price-card {
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2.2rem; position: relative;
+    transition: all 0.3s;
+  }
+  .price-card:hover { border-color: var(--border-strong); transform: translateY(-4px); }
+  .price-card.featured {
+    background: linear-gradient(180deg, rgba(232,59,59,0.08) 0%, var(--bg-2) 100%);
+    border-color: var(--red);
+  }
+  .badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--red); color: var(--white);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    padding: 0.35rem 1rem; border-radius: 4px; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .plan-tag {
+    font-size: 0.75rem; font-weight: 600; color: var(--red);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .plan-name {
+    font-size: 1.4rem; font-weight: 700; color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .plan-price {
+    font-size: 2.4rem; font-weight: 800; color: var(--white);
+    margin-bottom: 0.3rem; letter-spacing: -0.02em;
+  }
+  .plan-price span { font-size: 1rem; font-weight: 400; color: var(--text-muted); margin-left: 0.3rem; }
+  .plan-desc {
+    font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.8rem;
+    padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+  }
+  .plan-features { list-style: none; margin-bottom: 2rem; }
+  .plan-features li {
+    display: flex; align-items: flex-start; gap: 0.7rem;
+    font-size: 0.93rem; color: var(--text); padding: 0.5rem 0;
+    line-height: 1.5;
+  }
+  .plan-features li::before {
+    content: '✓'; color: var(--red); font-weight: 700; flex-shrink: 0;
+  }
+  .btn-plan {
+    width: 100%; padding: 1rem; border-radius: 8px;
+    background: transparent; color: var(--white);
+    border: 1px solid var(--border-strong);
+    font-family: inherit; font-size: 0.92rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-plan:hover { background: var(--red); border-color: var(--red); }
+  .price-card.featured .btn-plan { background: var(--red); border-color: var(--red); }
+  .price-card.featured .btn-plan:hover { background: var(--red-dark); }
+
+  /* ─── CLIENTS ─── */
+  #clients { background: var(--bg-2); padding: 5rem 4rem; }
+  .clients-head { text-align: center; margin-bottom: 3rem; }
+  .clients-head .section-eyebrow { justify-content: center; }
+  .clients-head .section-eyebrow::before { display: none; }
+  .clients-marquee { overflow: hidden; position: relative; }
+  .clients-marquee::before, .clients-marquee::after {
+    content: ''; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2;
+  }
+  .clients-marquee::before { left: 0; background: linear-gradient(90deg, var(--bg-2), transparent); }
+  .clients-marquee::after { right: 0; background: linear-gradient(-90deg, var(--bg-2), transparent); }
+  .clients-track {
+    display: flex; gap: 4rem; align-items: center;
+    animation: scroll 25s linear infinite; width: max-content;
+  }
+  .clients-track:hover { animation-play-state: paused; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .client-logo {
+    height: 36px; opacity: 0.5; filter: brightness(0) invert(1);
+    transition: opacity 0.2s; flex-shrink: 0;
+  }
+  .client-logo:hover { opacity: 1; }
+
+  /* ─── CTA ─── */
+  #cta {
+    background: var(--bg); padding: 8rem 2rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(232,59,59,0.15) 0%, transparent 60%);
+  }
+  .cta-content { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+  .cta-title {
+    font-size: clamp(2rem, 4.2vw, 3.6rem); font-weight: 700; color: var(--white);
+    margin-bottom: 1.2rem; line-height: 1.2; letter-spacing: -0.01em;
+  }
+  .cta-sub { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2.5rem; }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #08060a; padding: 3rem 4rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 2.5rem;
+  }
+  .footer-grid h4 {
+    font-size: 0.78rem; font-weight: 700; color: var(--white);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .footer-grid a, .footer-grid p {
+    display: block; font-size: 0.9rem; color: var(--text-muted);
+    text-decoration: none; padding: 0.3rem 0; transition: color 0.2s;
+    line-height: 1.6;
+  }
+  .footer-grid a:hover { color: var(--red); }
+  .footer-bottom {
+    padding-top: 2rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.82rem; color: var(--text-muted); flex-wrap: wrap; gap: 1rem;
+  }
+
+  /* ─── HERO LAMP ─── */
+  .lamp-glow {
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 70vh; pointer-events: none; z-index: 1;
+    display: flex; justify-content: center;
+    overflow: hidden;
+  }
+  .lamp-line {
+    position: absolute; top: 22%; left: 50%; transform: translateX(-50%);
+    height: 2px; width: 30rem;
+    background: var(--red);
+    box-shadow: 0 0 24px 4px rgba(232,59,59,0.7);
+    animation: lamp-line 1.4s 0.2s cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes lamp-line { from { width: 12rem; opacity: 0.4; } to { width: 30rem; opacity: 1; } }
+  .lamp-orb {
+    position: absolute; top: 18%; left: 50%; transform: translateX(-50%);
+    width: 28rem; height: 8rem; border-radius: 50%;
+    background: var(--red); filter: blur(80px); opacity: 0.7;
+    animation: lamp-orb 1.6s 0.2s ease-out both;
+  }
+  @keyframes lamp-orb { from { width: 6rem; opacity: 0.2; } to { width: 28rem; opacity: 0.7; } }
+  .lamp-cone {
+    position: absolute; top: 0; height: 22rem; width: 30rem;
+    opacity: 0; filter: blur(2px);
+    animation: lamp-cone 1.4s 0.2s ease-out forwards;
+  }
+  .lamp-cone.left {
+    right: 50%;
+    background: conic-gradient(from 70deg at 100% 0, rgba(232,59,59,0.55), transparent 30%);
+  }
+  .lamp-cone.right {
+    left: 50%;
+    background: conic-gradient(from 290deg at 0 0, transparent 70%, rgba(232,59,59,0.55));
+  }
+  @keyframes lamp-cone { from { opacity: 0.2; } to { opacity: 1; } }
+  .lamp-floor-mask {
+    position: absolute; left: 0; right: 0; top: 16rem; height: 14rem;
+    background: linear-gradient(to top, var(--bg) 35%, transparent);
+    z-index: 2;
+  }
+  .hero-content { animation: lamp-rise 0.9s 0.4s cubic-bezier(.2,.7,.3,1) both; }
+  @keyframes lamp-rise { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  /* ─── ANIM ─── */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-intro { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.2rem; }
+    #hero { padding: 7rem 1.2rem 3rem; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .myths-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .service-content.active { grid-template-columns: 1fr; padding: 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .curtain { width: 18%; }
+    .lamp { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo"><span class="studio">STUDIO</span><span class="vol">VOL.15</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">О студии</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#pricing">Тарифы</a></li>
+    <li><a href="#cta">Контакты</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Забронировать</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-stage" style="padding: 0px 19.3333px 0px 4.00024px; margin: 11.3333px"></div>
+  <div class="lamp-glow">
+    <div class="lamp-cone left"></div>
+    <div class="lamp-cone right"></div>
+    <div class="lamp-orb"></div>
+    <div class="lamp-line"></div>
+    <div class="lamp-floor-mask"></div>
+  </div>
+  <div class="hero-floor"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-title"><span class="studio" style="font-weight: 900; font-size: 200px; letter-spacing: 1.53px; line-height: 1;">STUDIO</span><span class="vol" style="font-size: 198px; line-height: 0.95;">VOL.15</span></h1>
+    <p class="hero-sub" style="font-size: 20px; font-weight: 400; line-height: 1.45; width: 911px; max-width: 100%; height: 122px;">Видеопродакшен для бизнеса<br><br>Создаём подкасты, экспертные и имиджевые видео, которые усиливают бренд</p>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">ЗАЧЕМ КОМПАНИИ ВИДЕО?</div>
+      <h2 class="section-title">Сильное видео — это <em>ваш актив:</em></h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Доверие</h3>
+        <p>Формируется ещё до личного контакта</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Экспертность</h3>
+        <p>Чёткая и понятная упаковка вашей экспертизы</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M11 3l2.286 6.857L21 12l-7.714 2.143L11 21l-2.286-6.857L1 12l7.714-2.143L11 3z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Бренд</h3>
+        <p>Узнаваемость и позиционирование на рынке</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-7a4 4 0 11-8 0 4 4 0 018 0zm6 3a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Притяжение</h3>
+        <p>К вам приходят «свои» люди</p>
+      </div>
+    </div>
+    <p class="section-lead reveal" style="margin-top: 3rem; max-width: 720px;">Видеоконтент — это не просто веяние моды, а инструмент, который ежедневно работает на ваш бизнес.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="lamp-glow">
+    <div class="lamp-cone left"></div>
+    <div class="lamp-cone right"></div>
+    <div class="lamp-orb"></div>
+    <div class="lamp-line"></div>
+    <div class="lamp-floor-mask"></div>
+  </div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image reveal"></div>
+      <div class="about-text reveal">
+        <div class="section-eyebrow">С ЧЕГО НАЧАТЬ?</div>
+        <h2 class="section-title">Подберём формат <em>под вашу задачу</em></h2>
+        <p>Не знаете, что снимать — подкаст, экспертный ролик или рекламу?</p>
+        <p>Мы разберём <strong>ваш бизнес, цели и аудиторию</strong> и предложим формат, который даст результат. Берём весь продакшен на себя — от идеи до готового видео.</p>
+        <button class="btn-outline" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Получить консультацию →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MYTHS -->
+<section id="myths">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Развенчиваем мифы</div>
+      <h2 class="section-title">Что мешает бизнесу <em>начать снимать</em></h2>
+      <p class="section-lead">Популярные заблуждения, которые мешают компаниям создавать видеоконтент:</p>
+    </div>
+    <div class="myths-grid">
+      <div class="myth-card reveal">
+        <div class="myth-num">01</div>
+        <div class="myth-q">«Если мы покажем бизнес, нас скопируют»</div>
+        <div class="myth-a">Вашу экспертизу, команду и подход невозможно скопировать.</div>
+        <div class="myth-fix">Контент не делает вас уязвимыми — он делает вас заметными и понятными</div>
+      </div>
+      <div class="myth-card reveal">
+        <div class="myth-num">02</div>
+        <div class="myth-q">«У нас нет идей — снимать нечего»</div>
+        <div class="myth-a">У вас уже есть всё, что нужно для контента. Это ваши ежедневные задачи и опыт.</div>
+        <div class="myth-fix">Мы поможем превратить это в видео, которые работают на вас</div>
+      </div>
+      <div class="myth-card reveal">
+        <div class="myth-num">03</div>
+        <div class="myth-q">«Это займёт слишком много времени»</div>
+        <div class="myth-a">Съёмка — это не бесконечный процесс, если она организована. Мы заранее обсуждаем план и работаем по таймингу.</div>
+        <div class="myth-fix">За один съёмочный день закроем контент на месяц вперёд</div>
+      </div>
+      <div class="myth-card reveal">
+        <div class="myth-num">04</div>
+        <div class="myth-q">«Наши сотрудники не умеют говорить на камеру»</div>
+        <div class="myth-a">Не нужно говорить идеально. Главное — быть собой.</div>
+        <div class="myth-fix">Мы поможем и соберём всё на монтаже</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <canvas class="beams-canvas" id="process-beams"></canvas>
+  <div class="beams-veil"></div>
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Как мы работаем</div>
+      <h2 class="section-title">Берём весь продакшен <em>на себя</em></h2>
+      <p class="section-lead">От первой консультации до финального видео — ведём вас на каждом этапе.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <span class="step-num">ШАГ 01</span>
+        <h3>Знакомство и консультация</h3>
+        <p>Погружаемся в ваш бизнес, задачи и цели. Помогаем понять, какое видео действительно нужно.</p>
+      </div>
+      <div class="process-step reveal">
+        <span class="step-num">ШАГ 02</span>
+        <h3>Подбор формата</h3>
+        <p>Предлагаем формат, который подойдёт именно вам — подкаст, экспертное видео или ролик.</p>
+      </div>
+      <div class="process-step reveal">
+        <span class="step-num">ШАГ 03</span>
+        <h3>Бюджет и сроки</h3>
+        <p>Предоставляем понятную смету и поэтапный план работ.</p>
+      </div>
+      <div class="process-step reveal">
+        <span class="step-num">ШАГ 04</span>
+        <h3>Подготовка к съёмке</h3>
+        <p>Продумываем сценарий, собираем команду, готовим всё, чтобы съёмка прошла спокойно и эффективно.</p>
+      </div>
+      <div class="process-step reveal">
+        <span class="step-num">ШАГ 05</span>
+        <h3>Съёмка</h3>
+        <p>Помогаем почувствовать себя уверенно в кадре и берём на себя весь процесс на площадке.</p>
+      </div>
+      <div class="process-step reveal">
+        <span class="step-num">ШАГ 06</span>
+        <h3>Монтаж и финализация</h3>
+        <p>Собираем видео, которое решает вашу задачу, и доводим результат до финального вида.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Форматы</div>
+      <h2 class="section-title">Что мы <em>снимаем</em></h2>
+      <p class="section-lead">Расскажите о своей задаче, а мы подскажем, какой формат подходит именно вашему бизнесу.</p>
+    </div>
+    <div class="service-tabs reveal">
+      <button class="service-tab active" onclick="switchService(0)">Подкасты и интервью</button>
+      <button class="service-tab" onclick="switchService(1)">Экспертные видео</button>
+      <button class="service-tab" onclick="switchService(2)">Имиджевые ролики</button>
+      <button class="service-tab" onclick="switchService(3)">Выездные съёмки</button>
+    </div>
+
+    <div class="service-content active" id="srv-0">
+      <div class="service-img" style="background-image:url('https://thb.tildacdn.com/tild3762-6234-4463-a431-316266623133/-/resize/640x/DSC07501.jpg')"></div>
+      <div class="service-info">
+        <h3>Подкасты и интервью</h3>
+        <p style="font-weight: 300">Формат, который помогает раскрыть вас и вашу экспертизу через живой диалог. Подходит для развития личного бренда, укрепления доверия и регулярного контента.</p>
+        <ul class="service-features">
+          <li style="font-weight: 600">Живое общение в комфортной атмосфере</li>
+          <li style="font-weight: 600">1 выпуск = 10+ единиц контента</li>
+          <li style="font-weight: 600">Возможность дискуссии до 4-х человек</li>
+          <li style="font-weight: 600">Контент, который работает на HR и продажи одновременно</li>
+        </ul>
+        <button class="btn-outline" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Смотреть тарифы →</button>
+      </div>
+    </div>
+    <div class="service-content" id="srv-1">
+      <div class="service-img" style="background-image:url('https://thb.tildacdn.com/tild3762-3261-4663-b030-613764663939/-/resize/640x/DSC07655.jpg')"></div>
+      <div class="service-info">
+        <h3>Экспертные видео</h3>
+        <p style="font-weight: 200">Видео, в которых вы простым языком объясняете сложные вещи и показываете свою ценность. Такой контент работает на доверие, прогревает аудиторию и помогает клиенту принять решение в вашу пользу.</p>
+        <ul class="service-features">
+          <li style="font-weight: 600">Чёткая структура и подача</li>
+          <li style="font-weight: 600">Прогревает аудиторию перед покупкой</li>
+          <li style="font-weight: 600">Работает на ваш авторитет в нише</li>
+          <li style="font-weight: 600">Подходит для соцсетей и сайта</li>
+        </ul>
+        <button class="btn-outline" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Обсудить формат →</button>
+      </div>
+    </div>
+    <div class="service-content" id="srv-2">
+      <div class="service-img" style="background-image:url('https://thb.tildacdn.com/tild3762-6234-4463-a431-316266623133/-/resize/640x/DSC07501.jpg')"></div>
+      <div class="service-info">
+        <h3>Имиджевые ролики</h3>
+        <p style="font-weight: 200">Видео о людях и ценностях вашего бренда, о его истории и достижениях. Это живой формат, который вдохновляет, вызывает доверие и остаётся в памяти.</p>
+        <ul class="service-features">
+          <li style="font-weight: 600">История бренда и его ценностей</li>
+          <li style="font-weight: 600">Вдохновляет и остаётся в памяти</li>
+          <li style="font-weight: 600">Выделяет среди конкурентов</li>
+          <li style="font-weight: 600">Для сайта, презентаций, соцсетей</li>
+        </ul>
+        <button class="btn-outline" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Обсудить формат →</button>
+      </div>
+    </div>
+    <div class="service-content" id="srv-3">
+      <div class="service-img" style="background-image:url('https://thb.tildacdn.com/tild3762-3261-4663-b030-613764663939/-/resize/640x/DSC07655.jpg')"></div>
+      <div class="service-info">
+        <h3>Выездные съёмки</h3>
+        <p style="font-weight: 200">Снимаем на вашей площадке: в офисе, на производстве или любой подходящей локации. Это позволяет показать ваш бизнес в реальной среде и добавить видео живости и достоверности.</p>
+        <ul class="service-features">
+          <li style="font-weight: 600">Съёмка в реальной среде бизнеса</li>
+          <li style="font-weight: 600">Офис, производство, любая локация</li>
+          <li style="font-weight: 600">Полная организация на нашей стороне</li>
+          <li style="font-weight: 600">Адаптация под ваши условия</li>
+        </ul>
+        <button class="btn-outline" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Обсудить формат →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-intro">
+      <div class="reveal">
+        <div class="section-eyebrow">Тарифы</div>
+        <h2 class="section-title">Прозрачные цены — <em>без скрытых платежей</em></h2>
+      </div>
+      <p class="section-lead reveal">Удобный контент-пакет под вашу задачу</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="plan-tag">Базовый минимум</div>
+        <div class="plan-name">1 выпуск подкаста</div>
+        <div class="plan-price">43 000<span>₽</span></div>
+        <div class="plan-desc">Идеально для старта и тестирования формата.</div>
+        <ul class="plan-features">
+          <li>2 часа съёмки на 3 камеры</li>
+          <li>Монтаж полного выпуска</li>
+          <li>2 итерации правок к монтажу</li>
+        </ul>
+        <button class="btn-plan" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Выбрать тариф</button>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="badge">Популярный</div>
+        <div class="plan-tag">ВИДЕО БЕЗ ЗАБОТ</div>
+        <div class="plan-name">Подкаст + 5 REELS</div>
+        <div class="plan-price">58 000<span>₽</span></div>
+        <div class="plan-desc">Полноценный выпуск + вертикалки для соцсетей.</div>
+        <ul class="plan-features">
+          <li>2 часа съёмки на 3 камеры</li>
+          <li>Монтаж полного выпуска</li>
+          <li>2 итерации правок к монтажу</li>
+          <li>5 вертикальных видеороликов</li>
+        </ul>
+        <button class="btn-plan" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Выбрать тариф</button>
+      </div>
+      <div class="price-card reveal">
+        <div class="plan-tag">Роскошный максимум</div>
+        <div class="plan-name">Контент-пакет</div>
+        <div class="plan-price">88 000<span>₽</span></div>
+        <div class="plan-desc">Полный пакет контента на месяц вперёд.</div>
+        <ul class="plan-features">
+          <li>2 часа съёмки на 3 камеры</li>
+          <li>Монтаж полного выпуска</li>
+          <li>2 итерации правок к монтажу</li>
+          <li>Контент на месяц вперёд</li>
+        </ul>
+        <button class="btn-plan" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Выбрать тариф</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="clients-head">
+    <div class="section-eyebrow">Нам доверяют</div>
+  </div>
+  <div class="clients-marquee">
+    <div class="clients-track">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild3761-6233-4265-a137-373437636262/-/empty/RGB-LS_logo_rus-plat.png" alt="Клиент">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild6565-6465-4536-b533-623632356436/-/empty/___.png" alt="Клиент">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild6539-6130-4234-b364-353437656633/-/empty/moex.png" alt="MOEX">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild3437-3532-4962-b934-393064633837/-/empty/Avito_logo1.png" alt="Avito">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild6431-6366-4164-a531-636132646363/-/empty/15.jpg" alt="Клиент">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild3062-6239-4362-b763-623033656262/-/empty/18.jpg" alt="Клиент">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild3662-3730-4633-a662-393362393633/-/empty/17.jpg" alt="Клиент">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild6636-3561-4063-b933-353636343036/-/empty/16.jpg" alt="Клиент">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild3761-6233-4265-a137-373437636262/-/empty/RGB-LS_logo_rus-plat.png" alt="Клиент">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild6565-6465-4536-b533-623632356436/-/empty/___.png" alt="Клиент">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild6539-6130-4234-b364-353437656633/-/empty/moex.png" alt="MOEX">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild3437-3532-4962-b934-393064633837/-/empty/Avito_logo1.png" alt="Avito">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild6431-6366-4164-a531-636132646363/-/empty/15.jpg" alt="Клиент">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild3062-6239-4362-b763-623033656262/-/empty/18.jpg" alt="Клиент">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild3662-3730-4633-a662-393362393633/-/empty/17.jpg" alt="Клиент">
+      <img class="client-logo" src="https://thb.tildacdn.com/tild6636-3561-4063-b933-353636343036/-/empty/16.jpg" alt="Клиент">
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-content">
+    <div class="section-eyebrow reveal" style="justify-content:center;">Готовы начать?</div>
+    <h2 class="cta-title reveal">Создадим видео,<br>которое <em style="color:var(--red); font-style:normal;">работает на вас</em></h2>
+    <p class="cta-sub reveal">Напишите или позвоните — обсудим задачу и подберём формат</p>
+    <div class="cta-actions reveal">
+      <a href="tel:+79999221559" style="text-decoration:none;">
+        <button class="hero-btn">+7 999 922-15-59</button>
+      </a>
+      <button class="btn-outline" style="margin-top:0;" onclick="window.open('https://t.me/studiovol15','_blank')">Написать в Telegram</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:1rem;"><span class="studio">STUDIO</span><span class="vol">VOL.15</span></div>
+        <p style="color:var(--text-muted);">Видеопродакшен и студия для подкастов в Москве.</p>
+      </div>
+      <div>
+        <h4>Навигация</h4>
+        <a href="#about">О студии</a>
+        <a href="#services">Услуги</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#cta">Контакты</a>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <a href="tel:+79999221559">+7 999 922-15-59</a>
+        <p>Москва, ул. Верхняя Масловка, 28</p>
+      </div>
+      <div>
+        <h4>Документы</h4>
+        <a href="https://studiovol15.ru/policy">Политика конфиденциальности</a>
+        <a href="https://studiovol15.ru/terms">Публичная оферта</a>
+        <a href="https://studiovol15.ru/rules">Правила студии</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Studio Vol.15</span>
+      <span>#studiovol15</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── Beams Background (Process section) ───
+(function initBeams() {
+  const canvas = document.getElementById('process-beams');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const section = document.getElementById('process');
+
+  const MIN_BEAMS = 20;
+  let beams = [];
+  let raf = 0;
+  let visible = false;
+
+  function createBeam(w, h) {
+    return {
+      x: Math.random() * w * 1.5 - w * 0.25,
+      y: Math.random() * h * 1.5 - h * 0.25,
+      width: 100 + Math.random() * 120,
+      length: h * 2.5,
+      angle: -35 + Math.random() * 10,
+      speed: 0.5 + Math.random() * 1.0,
+      opacity: 0.18 + Math.random() * 0.18,
+      // burgundy/red palette: hue 350-15 (across 360 wrap)
+      hue: 350 + Math.random() * 25,
+      pulse: Math.random() * Math.PI * 2,
+      pulseSpeed: 0.02 + Math.random() * 0.03,
+    };
+  }
+
+  function resetBeam(beam, idx, total, w, h) {
+    const col = idx % 3;
+    const spacing = w / 3;
+    beam.y = h + 120;
+    beam.x = col * spacing + spacing / 2 + (Math.random() - 0.5) * spacing * 0.6;
+    beam.width = 110 + Math.random() * 120;
+    beam.speed = 0.5 + Math.random() * 0.6;
+    beam.hue = 350 + (idx * 25) / total;
+    beam.opacity = 0.22 + Math.random() * 0.12;
+  }
+
+  function sizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = section.getBoundingClientRect();
+    const w = section.offsetWidth;
+    const h = section.offsetHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(dpr, dpr);
+    const total = Math.round(MIN_BEAMS * 1.5);
+    beams = Array.from({ length: total }, () => createBeam(canvas.width, canvas.height));
+  }
+
+  function drawBeam(beam) {
+    ctx.save();
+    ctx.translate(beam.x, beam.y);
+    ctx.rotate((beam.angle * Math.PI) / 180);
+    const op = beam.opacity * (0.8 + Math.sin(beam.pulse) * 0.2);
+    const g = ctx.createLinearGradient(0, 0, 0, beam.length);
+    g.addColorStop(0,   `hsla(${beam.hue}, 78%, 55%, 0)`);
+    g.addColorStop(0.1, `hsla(${beam.hue}, 78%, 55%, ${op * 0.5})`);
+    g.addColorStop(0.4, `hsla(${beam.hue}, 78%, 55%, ${op})`);
+    g.addColorStop(0.6, `hsla(${beam.hue}, 78%, 55%, ${op})`);
+    g.addColorStop(0.9, `hsla(${beam.hue}, 78%, 55%, ${op * 0.5})`);
+    g.addColorStop(1,   `hsla(${beam.hue}, 78%, 55%, 0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(-beam.width / 2, 0, beam.width, beam.length);
+    ctx.restore();
+  }
+
+  function tick() {
+    if (!visible) { raf = requestAnimationFrame(tick); return; }
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.filter = 'blur(35px)';
+    const total = beams.length;
+    for (let i = 0; i < total; i++) {
+      const b = beams[i];
+      b.y -= b.speed;
+      b.pulse += b.pulseSpeed;
+      if (b.y + b.length < -100) resetBeam(b, i, total, w, h);
+      drawBeam(b);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  // Pause when off-screen for performance
+  const io = new IntersectionObserver((ents) => {
+    ents.forEach(e => { visible = e.isIntersecting; });
+  }, { threshold: 0.01 });
+  io.observe(section);
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(sizeCanvas, 120);
+  });
+
+  sizeCanvas();
+  visible = true;
+  tick();
+})();
+
+function switchService(idx) {
+  document.querySelectorAll('.service-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.service-content').forEach((c, i) => {
+    c.classList.toggle('active', i === idx);
+  });
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
